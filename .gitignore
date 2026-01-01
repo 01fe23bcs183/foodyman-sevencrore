@@ -1,0 +1,33 @@
+# Dependencies
+backend/vendor/
+admin/node_modules/
+
+# Environment files
+backend/.env
+admin/.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+
+# Cache
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitkeep
+
+# Compiled files
+admin/build/
+
+# Sensitive files
+backend/storage/app/google-service-account.json
+*.sql
