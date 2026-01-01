@@ -10,17 +10,16 @@ class ProjectController extends RestBaseController
 {
     public function licenceCheck(): JsonResponse
     {
-        $response = (new ProjectService)->activationKeyCheck();
+        // Open source - always return success
+        $response = (object)[
+            'local'  => true,
+            'active' => true,
+            'key'    => 'open-source',
+        ];
 
-        $response = json_decode($response);
-
-        if ($response->key == config('credential.purchase_code') && $response->active) {
-            return $this->successResponse(
-                trans('errors.' . ResponseError::NO_ERROR, [], $this->language),
-                $response
-            );
-        }
-
-        return $this->onErrorResponse(['code' => ResponseError::ERROR_403]);
+        return $this->successResponse(
+            trans('errors.' . ResponseError::NO_ERROR, [], $this->language),
+            $response
+        );
     }
 }

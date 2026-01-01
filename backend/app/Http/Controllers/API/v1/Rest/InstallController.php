@@ -169,33 +169,17 @@ class InstallController extends RestBaseController
 
     public function licenceCredentials(Request $request): JsonResponse
     {
-        $purchaseId   = $request->input('purchase_id');
-        $purchaseCode = $request->input('purchase_code');
+        // Open source - no license verification needed
+        $response = (object)[
+            'local'  => true,
+            'active' => true,
+            'key'    => 'open-source',
+        ];
 
-        File::put(config_path('credential.php'),
-            "<?php\n return [
-                        \n'purchase_id' => '$purchaseId',
-                            \n'purchase_code' => '$purchaseCode',
-                        \n];"
+        return $this->successResponse(
+            trans('errors.' . ResponseError::NO_ERROR, [], $this->language),
+            $response
         );
-
-        $response = json_decode((new ProjectService)->activationKeyCheck($purchaseCode, $purchaseId));
-
-        if (
-            data_get($response, 'key') == config('credential.purchase_code') &&
-            data_get($response, 'active')
-        ) {
-            return $this->successResponse(
-                trans('errors.' .ResponseError::NO_ERROR, [], $this->language),
-                $response
-            );
-        }
-
-        return $this->onErrorResponse([
-            'code'    => ResponseError::ERROR_403,
-            'message' => __('errors.' . ResponseError::ERROR_403, locale: $this->language),
-            'http'    => Response::HTTP_FORBIDDEN,
-        ]);
     }
 
 }
